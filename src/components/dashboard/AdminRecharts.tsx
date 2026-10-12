@@ -15,39 +15,41 @@ import {
     Cell
 } from "recharts";
 
+import { UserInput, StationInput, ChartDataPoint, StationChartPoint } from '@/types';
+
 interface AdminRechartsProps {
-    users: any[];
-    stations: any[];
+    users: UserInput[];
+    stations: StationInput[];
 }
 
 export default function AdminRecharts({ users, stations }: AdminRechartsProps) {
     // 1. Station Pricing and Power Capacity Data
-    const stationData = stations.map(s => ({
+    const stationData: StationChartPoint[] = stations.map((s: StationInput) => ({
         name: s.title || s.name || "Station",
         Pricing: s.pricing || 0,
         Power: s.powerOutput || 0,
     })).slice(0, 8); // Take top 8 for readability
 
     // 2. User Roles Data
-    const roleCounts = users.reduce((acc: any, u) => {
+    const roleCounts = users.reduce((acc: Record<string, number>, u: UserInput) => {
         const role = u.role === 'admin' ? 'Admin' : 'Driver/User';
         acc[role] = (acc[role] || 0) + 1;
         return acc;
     }, {});
 
-    const roleData = Object.keys(roleCounts).map(role => ({
+    const roleData: ChartDataPoint[] = Object.keys(roleCounts).map(role => ({
         name: role,
         value: roleCounts[role]
     }));
 
     // 3. Station Status Data
-    const statusCounts = stations.reduce((acc: any, s) => {
+    const statusCounts = stations.reduce((acc: Record<string, number>, s: StationInput) => {
         const status = s.status === 'active' ? 'Active' : 'Inactive';
         acc[status] = (acc[status] || 0) + 1;
         return acc;
     }, {});
 
-    const statusData = Object.keys(statusCounts).map(status => ({
+    const statusData: ChartDataPoint[] = Object.keys(statusCounts).map(status => ({
         name: status,
         value: statusCounts[status]
     }));

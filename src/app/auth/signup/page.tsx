@@ -1,5 +1,4 @@
 'use client';
-
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,12 +15,13 @@ import {
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 import { FcGoogle } from "react-icons/fc";
+import { UserRole } from "@/types";
 import { FiZap, FiCamera } from "react-icons/fi";
 
 export default function Signup() {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
-    const [role, setRole] = useState<string>("driver");
+    const [role, setRole] = useState<UserRole>('driver');
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -77,16 +77,19 @@ export default function Signup() {
                 } else {
                     throw new Error(imgData.error?.message || "Image upload failed");
                 }
-            } catch (err: any) {
-                console.error("ImgBB Error:", err);
-                toast.error(`Image upload failed: ${err.message}`);
+            } catch (err: unknown) {
+                const error = err as Error;
+                console.error("ImgBB Error:", error);
+                toast.error(`Image upload failed: ${error.message}`);
                 setIsLoading(false);
                 return;
             }
         }
 
         try {
-            const { data, error } = await authClient.signUp.email({
+            // better-auth এর signUp.email এ additionalFields পাঠানো হচ্ছে
+            // TypeScript এর জন্য type intersection ব্যবহার করা হলো
+            const signUpPayload = {
                 email,
                 password,
                 name,
@@ -97,7 +100,11 @@ export default function Signup() {
                     registrationNo,
                 }),
                 callbackURL: "/"
-            } as any);
+            };
+
+            const { data, error } = await authClient.signUp.email(
+                signUpPayload as Parameters<typeof authClient.signUp.email>[0]
+            );
 
             if (data) {
                 toast.success('Account created successfully!');
@@ -106,7 +113,7 @@ export default function Signup() {
             if (error) {
                 toast.error(error.message || 'Registration failed');
             }
-        } catch (err) {
+        } catch (err: unknown) {
             console.error(err);
             toast.error('Signup Process Failed');
         } finally {
@@ -195,7 +202,9 @@ export default function Signup() {
                             <Label className="text-xs font-semibold text-slate-700">Account Type</Label>
                             <RadioGroup 
                                 value={role} 
-                                onChange={(val: any) => setRole(typeof val === 'string' ? val : val.target.value)} 
+                                onChange={(val: string | React.ChangeEvent<HTMLInputElement>) => 
+                                    setRole((typeof val === 'string' ? val : val.target.value) as UserRole)
+                                } 
                                 orientation="horizontal"
                                 className="flex gap-6 items-center pt-1"
                             >

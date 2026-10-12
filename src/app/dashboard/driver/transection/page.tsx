@@ -1,6 +1,7 @@
 import { Calendar, CreditCard, ShieldAlert } from "lucide-react";
+import { Transaction, ApiListResponse } from "@/types";
 import { getTransactionHistory } from "@/lib/api/bookings";
-import { getSessionData } from "../my-bookings/page";
+import { getSessionData } from "../page";
 
 export default async function TransactionHistoryPage() {
     const user = await getSessionData();
@@ -15,8 +16,8 @@ export default async function TransactionHistoryPage() {
         );
     }
 
-    const res = await getTransactionHistory(user.email);
-    const paymentData = res?.success ? res.data : [];
+    const res = await getTransactionHistory(user.email) as ApiListResponse<Transaction>;
+    const paymentData: Transaction[] = res?.success ? res.data : [];
 
     return (
         <div className="w-full max-w-5xl mx-auto p-4 space-y-5">
@@ -46,7 +47,7 @@ export default async function TransactionHistoryPage() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
-                                {paymentData.map((item: any) => (
+                                {paymentData.map((item: Transaction) => (
                                     <tr key={item._id} className="hover:bg-slate-50/60 transition">
                                         <td className="py-4 px-5 font-mono text-slate-600 tracking-tight text-[10px]">
                                             {item.transactionId || item._id.substring(0, 10).toUpperCase()}
@@ -55,7 +56,7 @@ export default async function TransactionHistoryPage() {
                                         <td className="py-4 px-5 text-slate-500">
                                             <span className="flex items-center gap-1">
                                                 <Calendar size={12} className="text-slate-400" /> 
-                                                {new Date(item.createdAt || item.bookingDate).toLocaleDateString()}
+                                                {new Date(item.createdAt ?? item.bookingDate ?? '').toLocaleDateString()}
                                             </span>
                                         </td>
                                         <td className="py-4 px-5 font-bold text-slate-600">{item.paymentMethod || "bKash"}</td>

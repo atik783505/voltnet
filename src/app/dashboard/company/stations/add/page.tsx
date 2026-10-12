@@ -68,9 +68,8 @@ export default function AddStation() {
             connectorType: formData.get('connectorType') as string,
             accessType: formData.get('accessType') as 'Public' | 'Private',
             status: formData.get('status') as 'active' | 'inactive',
-            images: images.filter(img => img.trim() !== ''), 
+            images: images.filter(img => img.trim() !== ''),
             amenities: amenities.filter(am => am.trim() !== ''),
-            userId: userId, 
         };
 
         const response = await createStationAction(stationData);

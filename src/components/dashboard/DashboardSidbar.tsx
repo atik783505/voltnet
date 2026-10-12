@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Avatar, Button, Drawer } from "@heroui/react";
 import { useSession, authClient } from "@/lib/auth-client";
+import { UserRole } from "@/types";
 import {
     LuLayoutDashboard, LuMenu, LuMapPin, LuHistory,
     LuZap, LuUsers, LuShieldAlert, LuLogOut,
@@ -21,8 +22,7 @@ interface NavItem {
     icon: IconType;
 }
 
-// ১. UserRole টাইপ ডিফাইন করা হলো
-type UserRole = 'driver' | 'admin' | 'company';
+    // ১. UserRole টাইপ ডিফাইন করা হলো — types/index.ts থেকে import করা
 
 export function DashboardSidebar() {
     const pathname = usePathname();
@@ -72,7 +72,7 @@ export function DashboardSidebar() {
         ]
     };
 
-    const rawRole = (user as any)?.role as string;
+    const rawRole = (user as { role?: string } | undefined)?.role as string;
     const userRole: UserRole = (rawRole === 'admin' || rawRole === 'company') ? rawRole : 'driver';
     const menuItems = navLinkMap[userRole];
 

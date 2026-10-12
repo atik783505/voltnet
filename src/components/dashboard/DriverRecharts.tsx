@@ -12,16 +12,18 @@ import {
     Legend
 } from "recharts";
 
+import { Booking, Transaction, DriverChartPoint } from '@/types';
+
 interface ChartsProps {
-    bookings: any[];
-    transactions: any[];
+    bookings: Booking[];
+    transactions: Transaction[];
 }
 
 export default function DriverOverviewCharts({ bookings, transactions }: ChartsProps) {
-    const chartData = transactions.slice(-6).map((tx, index) => {
-        const correspondingBooking = bookings[index] || {};
+    const chartData: DriverChartPoint[] = transactions.slice(-6).map((tx: Transaction, index: number) => {
+        const correspondingBooking: Booking = bookings[index] || {};
         return {
-            name: new Date(tx.createdAt || tx.bookingDate).toLocaleDateString([], { month: 'short', day: 'numeric' }),
+            name: new Date(tx.createdAt || tx.bookingDate || '').toLocaleDateString([], { month: 'short', day: 'numeric' }),
             Cost: tx.amount || tx.totalAmount || 0,
             Energy: correspondingBooking.energyDelivered || 0,
         };

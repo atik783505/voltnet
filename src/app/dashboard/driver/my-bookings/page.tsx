@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth"; 
 import { Calendar, Clock, MapPin, Zap, ShieldAlert } from "lucide-react";
 import { getChargingHistory } from "@/lib/api/bookings";
+import { Booking, ApiListResponse } from "@/types";
 
 export const getSessionData = async () => {
     const data = await auth.api.getSession({
@@ -23,8 +24,8 @@ export default async function BookingHistoryPage() {
         );
     }
 
-    const res = await getChargingHistory(user.email);
-    const chargingData = res?.success ? res.data : [];
+    const res = await getChargingHistory(user.email) as ApiListResponse<Booking>;
+    const chargingData: Booking[] = res?.success ? res.data : [];
 
     return (
         <div className="w-full max-w-5xl mx-auto p-4 space-y-5">
@@ -54,7 +55,7 @@ export default async function BookingHistoryPage() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
-                                {chargingData.map((item: any) => (
+                                {chargingData.map((item: Booking) => (
                                     <tr key={item._id} className="hover:bg-slate-50/60 transition">
                                         <td className="py-4 px-5 font-bold text-slate-900">{item.stationDetails?.name}</td>
                                         <td className="py-4 px-5 text-slate-500">

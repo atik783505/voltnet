@@ -5,9 +5,10 @@ import { Trash2 } from "lucide-react";
 import { AlertDialog, Button } from "@heroui/react";
 import toast from "react-hot-toast";
 import { StationInput } from "@/types";
+
 interface StationDeleteAlertProps {
-  station: StationInput;
-  onDelete: (id: string) => Promise<{ success: boolean; message?: string } | any>;
+    station: StationInput;
+    onDelete: (id: string) => Promise<{ success: boolean; message?: string }>;
 }
 
 export function StationDeleteAlert({ onDelete, station }: StationDeleteAlertProps) {

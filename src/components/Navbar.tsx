@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { FiLogOut } from "react-icons/fi";
 import { IoNotificationsOutline, IoSettingsOutline } from "react-icons/io5";
 import { authClient } from "@/lib/auth-client";
+import { UserRole } from "@/types";
 
 interface NavLink {
     name: string;
@@ -38,7 +39,7 @@ export default function Navbar() {
         return words.map(word => word[0].toUpperCase()).join("");
     };
 
-    const userRole = (user as any)?.role;
+    const userRole = (user as { role?: UserRole } | undefined)?.role;
     const dashboardHref = userRole ? `/dashboard/${userRole}` : '/dashboard';
     const links: NavLink[] = isLoggedIn
         ? [

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button, Input, Label, Modal, Surface, TextField, Textarea } from "@heroui/react";
+import { Button, Input, Label, Modal, Surface, TextField } from "@heroui/react";
 import toast from "react-hot-toast";
 import { Edit2, Zap, Plus, X } from "lucide-react";
 import { StationInput } from "@/types";
@@ -212,7 +212,7 @@ export function CompanyStationUpdateModal({ station, onEdit }: CompanyStationUpd
                                                 )}
                                             </div>
                                         ))}
-                                        <Button type="button" size="sm" variant="flat" onClick={addImageField} className="self-start text-xs text-blue-400 hover:bg-blue-500/10 mt-1 flex items-center gap-1">
+                                        <Button type="button" size="sm" variant="ghost" onClick={addImageField} className="self-start text-xs text-blue-400 hover:bg-blue-500/10 mt-1 flex items-center gap-1">
                                             <Plus className="w-3.5 h-3.5" /> Add Image URL
                                         </Button>
                                     </div>
@@ -235,7 +235,7 @@ export function CompanyStationUpdateModal({ station, onEdit }: CompanyStationUpd
                                                 )}
                                             </div>
                                         ))}
-                                        <Button type="button" size="sm" variant="flat" onClick={addAmenityField} className="self-start text-xs text-blue-400 hover:bg-blue-500/10 mt-1 flex items-center gap-1">
+                                        <Button type="button" size="sm" variant="ghost" onClick={addAmenityField} className="self-start text-xs text-blue-400 hover:bg-blue-500/10 mt-1 flex items-center gap-1">
                                             <Plus className="w-3.5 h-3.5" /> Add Amenity
                                         </Button>
                                     </div>

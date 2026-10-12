@@ -27,9 +27,10 @@ export function UserBlockButton({ userId, isBlocked }: UserBlockButtonProps) {
       } else {
         toast.error(res?.message || `Failed to change user status`);
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast.dismiss(loadingToast);
-      toast.error(error.message || "Something went wrong");
+      const msg = error instanceof Error ? error.message : "Something went wrong";
+      toast.error(msg);
     } finally {
       setIsLoading(false);
     }

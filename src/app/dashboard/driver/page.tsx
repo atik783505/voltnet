@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { Zap, CreditCard, Calendar, ShieldAlert, TrendingUp } from "lucide-react";
 import { getChargingHistory, getTransactionHistory } from "@/lib/api/bookings";
+import { Booking, Transaction, ApiListResponse } from "@/types";
 import DriverOverviewCharts from "@/components/dashboard/DriverRecharts";
 
 
@@ -26,16 +27,16 @@ export default async function DriverOverviewPage() {
     }
 
     const [bookingsRes, transactionsRes] = await Promise.all([
-        getChargingHistory(user.email),
-        getTransactionHistory(user.email)
+        getChargingHistory(user.email) as Promise<ApiListResponse<Booking>>,
+        getTransactionHistory(user.email) as Promise<ApiListResponse<Transaction>>,
     ]);
 
-    const bookings = bookingsRes?.success ? bookingsRes.data : [];
-    const transactions = transactionsRes?.success ? transactionsRes.data : [];
+    const bookings: Booking[] = bookingsRes?.success ? bookingsRes.data : [];
+    const transactions: Transaction[] = transactionsRes?.success ? transactionsRes.data : [];
 
     const totalBookings = bookings.length;
-    const totalSpend = transactions.reduce((acc: number, item: any) => acc + (item.amount || item.totalAmount || 0), 0);
-    const totalEnergy = bookings.reduce((acc: number, item: any) => acc + (item.energyDelivered || 0), 0);
+    const totalSpend = transactions.reduce((acc: number, item: Transaction) => acc + (item.amount || item.totalAmount || 0), 0);
+    const totalEnergy = bookings.reduce((acc: number, item: Booking) => acc + (item.energyDelivered || 0), 0);
 
     return (
         <div className="w-full max-w-5xl mx-auto p-4 space-y-5">

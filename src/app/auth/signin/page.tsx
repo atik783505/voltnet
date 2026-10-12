@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Button, Form, Input, TextField, FieldError } from "@heroui/react";
 import { authClient, signIn } from "@/lib/auth-client";
 import toast from "react-hot-toast";
+import { UserRole } from "@/types";
 import { FcGoogle } from "react-icons/fc";
 import { FiZap } from "react-icons/fi";
 import { HiOutlineLightningBolt } from "react-icons/hi";
@@ -27,7 +28,7 @@ export default function Signin() {
 
             if (data) {
                 toast.success('Welcome Back!');
-                const userRole = (data.user as any).role || 'driver';
+                const userRole = (data.user as { role?: UserRole } | null)?.role || 'driver';
                 window.location.assign(`/dashboard/${userRole}`);
             }
             if (error) {

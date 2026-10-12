@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 import { Button, Card, Avatar } from "@heroui/react";
+import { UserRole } from "@/types";
 import toast from "react-hot-toast";
 import { User, Mail, Shield, Camera, Save, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -66,9 +67,10 @@ export default function MyProfilePage() {
                 } else {
                     throw new Error(imgData.error?.message || "Image upload failed");
                 }
-            } catch (err: any) {
-                console.error("ImgBB Error:", err);
-                toast.error(`Image upload failed: ${err.message}`);
+            } catch (err: unknown) {
+                const error = err instanceof Error ? err : new Error("Image upload failed");
+                console.error("ImgBB Error:", error);
+                toast.error(`Image upload failed: ${error.message}`);
                 setIsUpdating(false);
                 return;
             }
@@ -88,7 +90,7 @@ export default function MyProfilePage() {
                 // Force a reload or session update to sync with Navbar
                 window.location.reload();
             }
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error("Profile Update Error:", err);
             toast.error("Profile update failed");
         } finally {
@@ -130,7 +132,7 @@ export default function MyProfilePage() {
         );
     }
 
-    const userRole = (currentUser as any)?.role || "driver";
+    const userRole = (currentUser as { role?: UserRole } | null)?.role || "driver";
     const dashboardHref = `/dashboard/${userRole}`;
 
     return (
