@@ -4,18 +4,18 @@ import { Truck, BarChart3, Zap, ShieldCheck, ArrowRight } from 'lucide-react';
 const fleetFeatures = [
     {
         icon: <Zap className="w-5 h-5 text-emerald-600" />,
-        title: "Priority High-Power Charging",
-        description: "Get dedicated access to high-speed DC fast chargers for your commercial vehicles to minimize downtime and keep your drivers moving."
+        title: "Book Slots for Your Vehicles",
+        description: "Drivers reserve hourly charging slots in advance, with server-side conflict checks so a slot is never double-booked."
     },
     {
         icon: <BarChart3 className="w-5 h-5 text-blue-600" />,
-        title: "Real-time Telemetry & Analytics",
-        description: "Track live energy consumption, monitor session states, and see exactly which vehicle is charging at which station from a unified central dashboard."
+        title: "Booking & Transaction History",
+        description: "Each driver sees their bookings and payment status; station owners see their own stations and availability."
     },
     {
         icon: <ShieldCheck className="w-5 h-5 text-purple-600" />,
-        title: "Automated Corporate Billing",
-        description: "Eliminate the hassle of individual driver receipts. Receive a single, consolidated corporate invoice based on monthly energy usage."
+        title: "Transparent Hourly Pricing",
+        description: "Station prices are listed in BDT per hour and totals are calculated by the server. Payment is collected at the station for now."
     }
 ];
 
@@ -33,11 +33,11 @@ export default function FleetSection() {
                         </div>
                         
                         <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                            Smart Charging Solutions for Corporate EV Fleets
+                            Charging Booking for EV Fleets
                         </h2>
                         
                         <p className="text-sm sm:text-base text-slate-500 leading-relaxed">
-                            Keep your logistics, delivery, or ride-sharing EV fleet moving seamlessly. Our intelligent charging network provides central control for administrators and hassle-free charging sessions for active drivers.
+                            For delivery, logistics or ride-sharing fleets: drivers book charging slots ahead of time instead of searching for a free charger on arrival.
                         </p>
                         
                         <div className="pt-2">
@@ -78,20 +78,20 @@ export default function FleetSection() {
                 {/* Bottom Trust Indicators / Stats Banner */}
                 <div className="mt-16 pt-12 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                     <div>
-                        <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600">99.9%</p>
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Uptime Guarantee</p>
+                        <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600">Hourly</p>
+                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Slot Booking</p>
                     </div>
                     <div>
-                        <p className="text-2xl sm:text-3xl font-extrabold text-blue-600">15 mins</p>
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Avg. DC Fast Charge</p>
+                        <p className="text-2xl sm:text-3xl font-extrabold text-blue-600">BDT/hr</p>
+                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Listed Station Price</p>
                     </div>
                     <div>
-                        <p className="text-2xl sm:text-3xl font-extrabold text-purple-600">10k+</p>
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Connected Commercial EVs</p>
+                        <p className="text-2xl sm:text-3xl font-extrabold text-purple-600">3 Roles</p>
+                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Driver, Company, Admin</p>
                     </div>
                     <div>
-                        <p className="text-2xl sm:text-3xl font-extrabold text-slate-800">0%</p>
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Hidden Fuel Surcharges</p>
+                        <p className="text-2xl sm:text-3xl font-extrabold text-slate-800">10%</p>
+                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">Platform Commission</p>
                     </div>
                 </div>
 

@@ -50,16 +50,16 @@ export default function BookingForm({ stationId, basePricing, connectorType }: B
         setIsSubmitting(true);
         try {
             const result = await createBookingAction({
-                userEmail: session?.user?.email || "",
                 stationId,
                 duration,
                 bookingDate: dateTime,
                 connectorType: connector,
-                totalAmount,
+                paymentMethod: method,
             });
 
             if (result.success) {
-                alert(`🎉 Payment via ${method} Successful! Your booking is secured in the database.`);
+                // No payment gateway is integrated yet — payment stays pending.
+                alert(`Booking confirmed for ${result.data?.totalAmount ?? totalAmount} BDT. Payment via ${method} is pending; please pay at the station.`);
                 
                 // ফর্ম স্টেট রিসেট করা
                 setDateTime("");
@@ -67,7 +67,7 @@ export default function BookingForm({ stationId, basePricing, connectorType }: B
                 setDuration(1);
                 setShowCheckout(false);
             } else {
-                alert("❌ Booking Failed on Server! Please try again.");
+                alert(result.message || "Booking failed. Please try again.");
             }
         } catch (error) {
             console.error("Booking error:", error);
@@ -203,7 +203,7 @@ export default function BookingForm({ stationId, basePricing, connectorType }: B
                             </div>
                             <div>
                                 <h3 className="text-sm font-bold text-slate-800">Review Your Slot</h3>
-                                <p className="text-[11px] font-medium text-slate-400">Please pay to confirm database entry</p>
+                                <p className="text-[11px] font-medium text-slate-400">Payment is collected at the station — no online charge yet</p>
                             </div>
                         </div>
 
@@ -239,14 +239,14 @@ export default function BookingForm({ stationId, basePricing, connectorType }: B
                                 disabled={isSubmitting}
                                 className="bg-pink-500 hover:bg-pink-600 disabled:bg-slate-400 text-white font-bold text-xs p-2.5 rounded-xl cursor-pointer transition active:scale-95 shadow-xs text-center flex items-center justify-center"
                             >
-                                {isSubmitting ? <Loader2 className="animate-spin" size={14} /> : "Pay with bKash"}
+                                {isSubmitting ? <Loader2 className="animate-spin" size={14} /> : "Book — pay bKash at station"}
                             </button>
                             <button 
                                 onClick={() => handleConfirmPayment("Card")}
                                 disabled={isSubmitting}
                                 className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-400 text-white font-bold text-xs p-2.5 rounded-xl cursor-pointer transition active:scale-95 shadow-xs text-center flex items-center justify-center"
                             >
-                                {isSubmitting ? <Loader2 className="animate-spin" size={14} /> : "Pay with Card"}
+                                {isSubmitting ? <Loader2 className="animate-spin" size={14} /> : "Book — pay card at station"}
                             </button>
                         </div>
 

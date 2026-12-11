@@ -14,6 +14,7 @@ export interface StationInput {
     accessType: 'Public' | 'Private';
     amenities: string[];
     status: 'active' | 'inactive';
+    availabilityStatus?: 'available' | 'busy' | 'unavailable' | 'maintenance';
     // Station request / approval fields
     approvalStatus?: 'pending' | 'approved' | 'rejected';
     companyId?: string;
@@ -74,6 +75,9 @@ export interface Booking {
     totalAmount: number;
     energyDelivered?: number;
     status?: 'upcoming' | 'completed' | 'cancelled';
+    paymentStatus?: string;
+    commissionAmount?: number;
+    stationPayout?: number;
     createdAt?: string;
     updatedAt?: string;
 }
@@ -89,7 +93,9 @@ export interface Transaction {
     amount?: number;
     totalAmount?: number;
     paymentMethod?: string;
-    paymentStatus?: 'Paid' | 'Successful' | 'Pending' | 'Failed';
+    paymentStatus?: 'PENDING' | 'Paid' | 'Successful' | 'Pending' | 'Failed' | 'CANCELLED';
+    commissionAmount?: number;
+    stationPayout?: number;
     bookingDate?: string;
     createdAt?: string;
     updatedAt?: string;

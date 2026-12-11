@@ -17,21 +17,21 @@ export default function HeroSection() {
     const features: FeatureItem[] = [
         {
             icon: <FiCpu className="text-blue-500" size={20} />,
-            title: "Smart Grid AI",
-            desc: "Dynamically balances fleet charging nodes to prevent peak-load grid overcharges.",
-            badge: "Live Telemetry"
+            title: "Find a Station",
+            desc: "Search charging stations by location, price and power output, then book an hourly slot.",
+            badge: "Station Search"
         },
         {
             icon: <FiShield className="text-indigo-500" size={20} />,
-            title: "Enterprise Security",
-            desc: "Military-grade encryption for charging stations and secure infrastructure tokens.",
-            badge: "ISO 27001"
+            title: "Role-Based Access",
+            desc: "Separate dashboards for drivers, station companies and admins, checked on the server.",
+            badge: "Driver / Company / Admin"
         },
         {
             icon: <FiTrendingUp className="text-orange-500" size={20} />,
-            title: "Cost Optimization",
-            desc: "Reduces overall enterprise energy expenditure by up to 32% utilizing off-peak windows.",
-            badge: "ROI Optimized"
+            title: "Transparent Pricing",
+            desc: "Station price per hour is shown before booking; the total is calculated by the server.",
+            badge: "BDT / Hour"
         }
     ];
 
@@ -57,18 +57,18 @@ export default function HeroSection() {
                 <div className="lg:col-span-7 flex flex-col items-start text-left space-y-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/60 text-blue-600 font-semibold text-xs tracking-wide uppercase shadow-sm">
                         <FiZap className="fill-blue-600" size={12} />
-                        VoltNet OS v2.0 Live
+                        VoltNet — EV Charging Booking
                     </div>
                     
                     <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-                        Powering the Future of <br />
+                        Find and Book <br />
                         <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                            Enterprise EV Fleets
+                            EV Charging Stations
                         </span>
                     </h1>
                     
                     <p className="text-sm md:text-base text-slate-500 font-medium max-w-xl leading-relaxed">
-                        Next-generation orchestration platform for mission-critical EV charging infrastructure. Monitor, scale, and optimize grid distribution in real-time.
+                        A booking platform for EV drivers and charging-station owners in Bangladesh. Find a station, see the hourly price, and reserve your slot.
                     </p>
 
                     <div className="flex items-center gap-4 pt-2 w-full sm:w-auto">
@@ -76,7 +76,7 @@ export default function HeroSection() {
                             className="bg-blue-600 hover:bg-blue-700 text-white font-semibold h-11 px-6 rounded-xl shadow-lg shadow-blue-600/20 transition-all text-sm group"
                             onClick={() => window.location.assign('/dashboard')}
                         >
-                            Launch Console 
+                            Find Stations 
                             <FiArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
                         </Button>
                         <Button 
@@ -84,7 +84,7 @@ export default function HeroSection() {
                             className="border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-semibold h-11 px-6 rounded-xl text-sm transition-colors"
                             onClick={scrollToNext}
                         >
-                            View Architecture
+                            How It Works
                         </Button>
                     </div>
                 </div>
@@ -127,9 +127,9 @@ export default function HeroSection() {
                             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-slate-400">
                                 <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
                                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
-                                    System Optimal
+                                    Booking Open
                                 </span>
-                                <span>Response: 14ms</span>
+                                <span>Pay at station</span>
                             </div>
                         </div>
 

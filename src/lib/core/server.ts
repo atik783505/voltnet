@@ -1,68 +1,46 @@
-// আপাতত টোকেন বা সেশনের কাজ বন্ধ রাখা হয়েছে। প্রয়োজন হলে পরে এটি আনকমেন্ট করে নিতে পারবেন।
-// import { getToken } from "./session";
+import { cookies } from "next/headers";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || '';
 
-/**
- * Server Fetch Helper
- * @param path - এপিআই এন্ডপয়েন্ট পাথ (যেমন: '/users')
- * @param requireAuth - অথেন্টিকেশন প্রয়োজন কিনা (আপাতত টোকেন লজিক নিষ্ক্রিয়)
- */
-export const serverFetch = async <T = any>(
-    path: string, 
-    requireAuth: boolean = true
-): Promise<T> => {
-    const headers: Record<string, string> = { 
-        'Content-Type': 'application/json' 
-    };
-
-    // টোকেন পাঠানোর লজিক আপাতত বন্ধ রাখা হয়েছে
-    /*
-    if (requireAuth) {
-        const token = await getToken();
-        if (token) {
-            headers['authorization'] = `Bearer ${token}`;
-        }
+// Forward the better-auth session token so the API can verify the user
+// and their role server-side (admin/company/driver).
+const authHeaders = async (): Promise<Record<string, string>> => {
+    try {
+        const store = await cookies();
+        const token =
+            store.get("better-auth.session_token")?.value ||
+            store.get("__Secure-better-auth.session_token")?.value;
+        return token ? { authorization: `Bearer ${token}` } : {};
+    } catch {
+        return {};
     }
-    */
-
-    const res = await fetch(`${baseUrl}${path}`, {
-        headers: headers
-    });
-
-    if (!res.ok) {
-        throw new Error(`Fetch failed with status: ${res.status}`);
-    }
-
-    return res.json() as Promise<T>;
 };
 
-/**
- * Server Mutation Helper (POST, PUT, PATCH, DELETE)
- * @param path - এপিআই এন্ডপয়েন্ট পাথ
- * @param data - বডিতে পাঠানোর ডেটা
- * @param method - HTTP মেথড (ডিফল্ট: POST)
- */
+const handle = async <T>(res: Response): Promise<T> => {
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+        throw new Error(data?.message || `Request failed with status: ${res.status}`);
+    }
+    return data as T;
+};
+
+export const serverFetch = async <T = any>(path: string, _requireAuth: boolean = true): Promise<T> => {
+    const res = await fetch(`${baseUrl}${path}`, {
+        headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+        cache: 'no-store',
+    });
+    return handle<T>(res);
+};
+
 export const serverMutation = async <T = any, R = any>(
-    path: string, 
-    data?: T, 
+    path: string,
+    data?: T,
     method: 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'POST'
 ): Promise<R> => {
-
-    const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-        // authorization: `Bearer ${token}` // আপাতত নিষ্ক্রিয়
-    };
-
     const res = await fetch(`${baseUrl}${path}`, {
-        method: method,
-        headers: headers,
+        method,
+        headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
         body: data ? JSON.stringify(data) : undefined,
     });
-
-    if (!res.ok) {
-        throw new Error(`Mutation failed with status: ${res.status}`);
-    }
-
-    return res.json() as Promise<R>;
+    return handle<R>(res);
 };

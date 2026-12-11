@@ -39,7 +39,7 @@ export default function Footer() {
                 <div className="md:col-span-2 space-y-3">
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">Infrastructure</h4>
                     <ul className="space-y-2 text-xs">
-                        <li><a href="#" className="hover:text-white transition-colors">350kW Fast Chargers</a></li>
+                        <li><a href="#" className="hover:text-white transition-colors">Find a Station</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Fleet Hub Depots</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Load Management</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Station Firmware</a></li>
@@ -51,7 +51,7 @@ export default function Footer() {
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">Ecosystem</h4>
                     <ul className="space-y-2 text-xs">
                         <li><a href="#" className="hover:text-white transition-colors">VoltNet SaaS Portal</a></li>
-                        <li><a href="#" className="hover:text-white transition-colors">OCPP 2.0.1 APIs</a></li>
+                        <li><a href="#" className="hover:text-white transition-colors">For Station Owners</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Driver Mobile App</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Carbon Reporting</a></li>
                     </ul>
@@ -61,7 +61,7 @@ export default function Footer() {
                 <div className="md:col-span-2 space-y-3">
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">Resources</h4>
                     <ul className="space-y-2 text-xs">
-                        <li><a href="#" className="hover:text-white transition-colors">ISO 15118 Standard</a></li>
+                        <li><a href="#" className="hover:text-white transition-colors">Booking Help</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Whitepapers</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Network Status</a></li>
                         <li><a href="#" className="hover:text-white transition-colors">Support Desk</a></li>

@@ -8,13 +8,14 @@ const getErrorMessage = (error: unknown, fallback: string): string => {
     return fallback;
 };
 
+// The server identifies the user from the session and calculates the
+// total itself from the station price — the client never sends an amount.
 export const createBookingAction = async (data: {
-    userEmail: string;
     stationId: string;
     duration: number;
     bookingDate: string;
     connectorType: string;
-    totalAmount: number;
+    paymentMethod?: string;
 }) => {
     try {
         const res = await serverMutation('/api/bookings', data, 'POST');
@@ -30,7 +31,7 @@ export const createBookingAction = async (data: {
 
 export const cancelBookingAction = async (bookingId: string, stationId?: string) => {
     try {
-        const res = await serverMutation(`/api/bookings/${bookingId}`, {}, 'DELETE');
+        const res = await serverMutation(`/api/bookings/${bookingId}/cancel`, {}, 'PATCH');
         revalidatePath('/dashboard/bookings');
         revalidatePath('/dashboard/history');
         if (stationId) revalidatePath(`/stations/${stationId}`);

@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { Calendar, Clock, MapPin, Zap, ShieldAlert } from "lucide-react";
 import { getChargingHistory } from "@/lib/api/bookings";
 import { Booking, ApiListResponse } from "@/types";
+import CancelBookingButton from "@/components/dashboard/CancelBookingButton";
 
 export const getSessionData = async () => {
     const data = await auth.api.getSession({
@@ -51,7 +52,9 @@ export default async function BookingHistoryPage() {
                                     <th className="py-4 px-5">Date & Time</th>
                                     <th className="py-4 px-5">Connector</th>
                                     <th className="py-4 px-5">Duration</th>
-                                    <th className="py-4 px-5 text-right">Energy</th>
+                                    <th className="py-4 px-5">Status</th>
+                                    <th className="py-4 px-5 text-right">Total</th>
+                                    <th className="py-4 px-5 text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
@@ -73,8 +76,23 @@ export default async function BookingHistoryPage() {
                                             </span>
                                         </td>
                                         <td className="py-4 px-5 text-slate-600">{item.duration} Hour(s)</td>
+                                        <td className="py-4 px-5">
+                                            <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wide border ${item.status === 'cancelled' ? 'bg-red-50 text-red-700 border-red-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}`}>
+                                                {item.status || 'upcoming'}
+                                            </span>
+                                            {item.paymentStatus && (
+                                                <span className="block text-[10px] text-slate-400 mt-1">Payment: {item.paymentStatus}</span>
+                                            )}
+                                        </td>
                                         <td className="py-4 px-5 text-right font-bold text-blue-600">
-                                            {item.energyDelivered ? `${item.energyDelivered} kWh` : "—"}
+                                            {item.totalAmount ? `৳${item.totalAmount}` : "—"}
+                                        </td>
+                                        <td className="py-4 px-5 text-right">
+                                            {item.status !== 'cancelled' && new Date(item.bookingDate) > new Date() ? (
+                                                <CancelBookingButton bookingId={item._id} />
+                                            ) : (
+                                                <span className="text-slate-300">—</span>
+                                            )}
                                         </td>
                                     </tr>
                                 ))}

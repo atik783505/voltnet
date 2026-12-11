@@ -8,3 +8,7 @@ export const getChargingHistory = async (email: string) => {
 export const getTransactionHistory = async (email: string) => {
   return await serverFetch(`/api/history/transactions/${email}`, false);
 };
+// Admin revenue / commission report
+export const getAdminRevenue = async () => {
+  return await serverFetch(`/api/admin/revenue`);
+};

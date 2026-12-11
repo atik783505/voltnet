@@ -1,16 +1,19 @@
 import React from 'react';
 import { getAllUsers } from '@/lib/api/user';
 import { getAllStations } from '@/lib/api/station';
+import { getAdminRevenue } from '@/lib/api/bookings';
 import AdminRecharts from '@/components/dashboard/AdminRecharts';
 import { Users, MapPin, Zap, DollarSign, Award } from 'lucide-react';
 import { UserInput, StationInput } from '@/types';
 
 export default async function Adminhome() {
     // Fetch users and stations concurrently on the server
-    const [usersRes, stationsRes] = await Promise.all([
+    const [usersRes, stationsRes, revenueRes] = await Promise.all([
         getAllUsers(),
-        getAllStations('?limit=100')
+        getAllStations('?limit=100'),
+        getAdminRevenue().catch(() => null)
     ]);
+    const revenue = revenueRes?.data;
 
     const users: UserInput[] = Array.isArray(usersRes) 
         ? usersRes 
@@ -97,6 +100,53 @@ export default async function Adminhome() {
                 </div>
 
             </div>
+
+            {/* Revenue & Commission Report */}
+            {revenue && (
+                <div className="bg-white border border-slate-200/70 rounded-2xl p-5 shadow-xs space-y-4">
+                    <h3 className="text-sm font-black text-slate-800">
+                        Revenue Report <span className="text-xs font-medium text-slate-400">(platform commission {Math.round((revenue.commissionRate || 0) * 100)}% per booking)</span>
+                    </h3>
+                    <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 text-center">
+                        {[
+                            { label: 'Bookings', value: revenue.bookings },
+                            { label: 'Gross Revenue', value: `৳${revenue.grossRevenue}` },
+                            { label: 'Commission Earned', value: `৳${revenue.commissionRevenue}` },
+                            { label: 'Station Payouts', value: `৳${revenue.stationPayouts}` },
+                            { label: 'Payment Pending', value: `৳${revenue.pendingAmount}` },
+                        ].map((item) => (
+                            <div key={item.label} className="bg-slate-50 border border-slate-100 rounded-xl p-3">
+                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{item.label}</p>
+                                <p className="text-base font-black text-slate-800 mt-1">{item.value}</p>
+                            </div>
+                        ))}
+                    </div>
+                    {revenue.byStation?.length > 0 && (
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                                <thead>
+                                    <tr className="text-slate-400 uppercase tracking-wider text-[10px]">
+                                        <th className="py-2 pr-4">Station</th>
+                                        <th className="py-2 pr-4">Bookings</th>
+                                        <th className="py-2 pr-4">Gross</th>
+                                        <th className="py-2">Commission</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                                    {revenue.byStation.map((row: any) => (
+                                        <tr key={row.stationId}>
+                                            <td className="py-2 pr-4 font-bold text-slate-900">{row.stationName || 'Deleted station'}</td>
+                                            <td className="py-2 pr-4">{row.bookings}</td>
+                                            <td className="py-2 pr-4">৳{row.grossRevenue}</td>
+                                            <td className="py-2">৳{row.commissionRevenue}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
+            )}
 
             {/* Recharts Analytics Panel */}
             <AdminRecharts users={users} stations={stations} />

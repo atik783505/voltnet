@@ -11,10 +11,10 @@ export default function AboutPage() {
                     <Leaf className="w-3.5 h-3.5" /> Powering Green Mobility
                 </div>
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                    Smart Charging Infrastructure for Next-Gen Drivers
+                    EV Charging Station Booking, Made Simple
                 </h1>
                 <p className="text-sm sm:text-base text-slate-500 mt-4 leading-relaxed">
-                    We are building a smart, secure, and highly reliable EV charging network management platform. Our solution bridges the gap between station operators (Admins) and electric vehicle users (Drivers) to make zero-emission travel effortless.
+                    VoltNet connects EV drivers with charging-station owners in Bangladesh: drivers find a station, see its hourly price and availability, and book a slot; companies manage their stations; admins approve stations and track commission.
                 </p>
             </div>
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Our Mission</h3>
                     <p className="text-sm text-slate-500 leading-relaxed">
-                        To simplify electric vehicle ownership by providing real-time charger statuses, frictionless payment models, and intelligent power management systems that optimize electricity grid loads.
+                        To make EV charging predictable: clear station prices, honest availability status, and hourly slots that cannot be double-booked.
                     </p>
                 </div>
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Our Vision</h3>
                     <p className="text-sm text-slate-500 leading-relaxed">
-                        To accelerate global transition to sustainable energy by empowering cities with reliable and accessible smart-grid EV charging nodes powered entirely by renewable energy.
+                        A trusted marketplace where small station owners can reach drivers, and drivers can plan a charge before they leave home.
                     </p>
                 </div>
             </div>
@@ -49,8 +49,8 @@ export default function AboutPage() {
                     <div className="mx-auto w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
                         <Zap className="w-5 h-5" />
                     </div>
-                    <h4 className="font-bold text-slate-900">Real-time Telemetry</h4>
-                    <p className="text-xs text-slate-500 mt-1">Track voltage, active charging, and session states instantly.</p>
+                    <h4 className="font-bold text-slate-900">Availability Status</h4>
+                    <p className="text-xs text-slate-500 mt-1">Stations show available, busy, unavailable or maintenance before you book.</p>
                 </div>
                 <div className="text-center p-6 bg-slate-50/50 border border-slate-100 rounded-2xl">
                     <div className="mx-auto w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mb-3">
@@ -63,8 +63,8 @@ export default function AboutPage() {
                     <div className="mx-auto w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
                         <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <h4 className="font-bold text-slate-900">Secure Billing</h4>
-                    <p className="text-xs text-slate-500 mt-1">PCI-compliant secure invoice system matching energy consumption.</p>
+                    <h4 className="font-bold text-slate-900">Honest Payment Status</h4>
+                    <p className="text-xs text-slate-500 mt-1">No online gateway yet: bookings stay payment-pending and you pay at the station. Totals are calculated by the server.</p>
                 </div>
             </div>
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
                         Behind the Platform
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                        Meet the developer pioneering smart IoT solutions for green energy grids.
+                        The developer behind VoltNet.
                     </p>
                 </div>
 
@@ -91,10 +91,10 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-bold text-slate-950 text-lg">Atikur Rahman</h3>
                     <p className="text-xs text-emerald-600 font-semibold uppercase tracking-wider mt-0.5">
-                        Founder & Lead Architect
+                        Founder & Developer
                     </p>
                     <p className="text-sm text-slate-500 mt-3 leading-relaxed">
-                        Computer Science and Technology specialist designing scalable, real-time architectures. Passionate about green technology, full-stack web development, and optimizing load systems.
+                        Full-stack developer (Next.js, TypeScript, Express, MongoDB) building practical marketplace products for Bangladesh.
                     </p>
                 </div>
             </div>

@@ -30,15 +30,20 @@ export default function StationCard({ station }: StationCardProps) {
 
                 {/* Status Chip (Top Right) */}
                 <div className="absolute top-3 right-3 z-10">
-                    {station.status === 'active' ? (
-                        <Chip color="success" variant="soft" className="font-semibold text-xs shadow-sm">
-                            Active
-                        </Chip>
-                    ) : (
-                        <Chip color="danger" variant="soft" className="font-semibold text-xs shadow-sm">
-                            Maintenance
-                        </Chip>
-                    )}
+                    {(() => {
+                        const availability = station.availabilityStatus || (station.status === 'active' ? 'available' : 'maintenance');
+                        const styles: Record<string, string> = {
+                            available: 'bg-emerald-500 text-white',
+                            busy: 'bg-amber-500 text-white',
+                            unavailable: 'bg-slate-500 text-white',
+                            maintenance: 'bg-red-500 text-white',
+                        };
+                        return (
+                            <span className={`px-2.5 py-1 rounded-full font-semibold text-xs shadow-sm capitalize ${styles[availability]}`}>
+                                {availability}
+                            </span>
+                        );
+                    })()}
                 </div>
 
                 {/* Power Output Badge (Bottom Left) */}
@@ -57,7 +62,7 @@ export default function StationCard({ station }: StationCardProps) {
                         {station.name}
                     </h3>
                     <span className="text-base font-extrabold text-blue-600 shrink-0">
-                        ${station.pricing}<span className="text-xs text-slate-400 font-medium">/kWh</span>
+                        ৳{station.pricing}<span className="text-xs text-slate-400 font-medium">/hr</span>
                     </span>
                 </div>
 
