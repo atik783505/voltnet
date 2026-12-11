@@ -7,13 +7,13 @@ export default function Services() {
     return (
         <section className="py-20 px-6 max-w-7xl mx-auto relative z-10 border-b border-slate-200/60">
             <div className="text-center mb-12">
-                <span className="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3 py-1 rounded-full">Charging Solutions</span>
-                <h2 className="text-3xl font-extrabold mt-3 tracking-tight">Flexible EV Solutions For Everyone</h2>
+                <span className="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3 py-1 rounded-full">For Drivers & Owners</span>
+                <h2 className="text-3xl font-extrabold mt-3 tracking-tight">One Platform, Both Sides of Charging</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {[
-                    { icon: <FiLayers size={22} className="text-blue-600" />, title: "Commercial Fleet Hubs", points: ["Centralized depot management system", "Scheduled pre-conditioning & overnight queues", "Detailed energy tracking & carbon reporting", "Multi-vehicle simultaneous power distribution"] },
-                    { icon: <FiActivity size={22} className="text-orange-600" />, title: "Public Highway Corridors", points: ["High-traffic DC Fast Charger deployment", "Integrated POS terminal & mobile app payment", "Live bay availability & queue telemetry", "Weatherproof robust outdoor enclosures"] }
+                    { icon: <FiLayers size={22} className="text-blue-600" />, title: "For EV Drivers", points: ["Search stations by location, price and power", "See availability before you travel", "Book an hourly slot — no double-booking", "Cancel an upcoming booking anytime"] },
+                    { icon: <FiActivity size={22} className="text-orange-600" />, title: "For Station Companies", points: ["List your station with price and connector type", "Set availability: available, busy, maintenance", "Receive bookings from drivers", "Admin approval keeps listings trustworthy"] }
                 ].map((service, i) => (
                     <Card key={i} className="p-8 bg-white/90 border border-slate-200/80 shadow-xl rounded-2xl flex flex-col justify-between">
                         <div>
@@ -29,7 +29,7 @@ export default function Services() {
                                 ))}
                             </ul>
                         </div>
-                        <Button className="mt-8 bg-slate-800 hover:bg-slate-900 text-white font-medium text-xs h-10 rounded-xl transition-colors">Explore Solution</Button>
+                        <Button className="mt-8 bg-slate-800 hover:bg-slate-900 text-white font-medium text-xs h-10 rounded-xl transition-colors">Get Started</Button>
                     </Card>
                 ))}
             </div>
